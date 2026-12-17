@@ -46,6 +46,26 @@ nav a:focus-visible{outline-color:var(--ink-accent)}
 .btn.ghost{background:transparent;color:var(--ink-fg);border-color:rgba(255,255,255,.55)}
 .btn:focus-visible{outline:2px solid var(--ink-fg);outline-offset:3px}
 
+/* view modes: phone = one narrow column, desktop = wide layout */
+:root[data-view="phone"] .wrap{max-width:440px}
+:root[data-view="desktop"] .wrap{max-width:1080px}
+:root[data-view="desktop"] .band{padding-bottom:4.5rem}
+:root[data-view="desktop"] .is-sub .band{padding-bottom:1rem}
+:root[data-view="desktop"] .band h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+:root[data-view="desktop"] .mono{width:112px;height:112px;font-size:2.6rem}
+:root[data-view="desktop"] .role{font-size:1.3rem;max-width:60ch}
+:root[data-view="desktop"] .page-title{font-size:clamp(2rem,4vw,2.8rem)}
+:root[data-view="desktop"] .edu{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+:root[data-view="desktop"] .route{max-width:760px}
+:root[data-view="desktop"] dialog{width:min(600px,calc(100vw - 32px))}
+@media (min-width:760px){
+  :root[data-view="desktop"] .home-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem}
+  :root[data-view="desktop"] .home-grid>div,:root[data-view="desktop"] .play-grid>div{min-width:0}
+  :root[data-view="desktop"] .home-grid h2,:root[data-view="desktop"] .play-grid h2{margin-top:0}
+  :root[data-view="desktop"] .tiles{grid-template-columns:repeat(2,1fr)}
+  :root[data-view="desktop"] .play-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+}
+
 /* pages */
 section[data-page]{padding-top:2.5rem}
 .page-title{font-size:clamp(1.8rem,6vw,2.4rem);letter-spacing:-.02em;margin-bottom:.5rem}
@@ -137,6 +157,9 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
         <div class="seg" role="group" aria-label="Language">
           <button type="button" data-lang="en">EN</button><button type="button" data-lang="hi">हिं</button>
         </div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view-set="phone" data-i18n="v_phone">Phone</button><button type="button" data-view-set="desktop" data-i18n="v_desk">Desktop</button>
+        </div>
         <div class="seg" role="group" aria-label="Theme">
           <button type="button" data-theme-set="light" data-i18n="th_light">Light</button><button type="button" data-theme-set="dark" data-i18n="th_dark">Dark</button>
         </div>
@@ -161,11 +184,13 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
 
 <main class="wrap">
   <section data-page="home" class="lead">
+    <div class="home-grid"><div>
     <h2 data-i18n="about">About</h2>
     <p data-i18n="about1"></p>
     <p data-i18n="about2"></p>
     <p data-i18n="about3"></p>
     <p data-i18n="about_lang"></p>
+    </div><div>
     <h2 data-i18n="explore">Explore</h2>
     <div class="tiles">
       <a class="tile" href="#experience"><h3 data-i18n="nav_exp">Experience</h3><span class="more" data-i18n="open">Open →</span></a>
@@ -173,6 +198,7 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
       <a class="tile" href="#skills"><h3 data-i18n="nav_skills">Skills</h3><span class="more" data-i18n="open">Open →</span></a>
       <a class="tile" href="#play"><h3 data-i18n="tile_play">Play Lead Catcher</h3><span class="more" data-i18n="play_arrow">Play →</span></a>
     </div>
+    </div></div>
   </section>
 
   <section data-page="experience" hidden>
@@ -196,6 +222,7 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
   <section data-page="play" hidden>
     <h1 class="page-title" data-i18n="g_title">Lead Catcher</h1>
     <p class="sub" data-i18n="g_sub"></p>
+    <div class="play-grid"><div>
     <div class="game">
       <div class="hud">
         <div><span data-i18n="g_time">Time</span><b id="g-time">30.0</b></div>
@@ -209,11 +236,13 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
         <button class="btn solid" type="button" id="g-save" hidden data-i18n="g_save">Save score</button>
       </div>
       <p class="msg" id="g-msg" role="status" aria-live="polite"></p>
-    </div>
+    </div></div>
+    <div>
     <h2 data-i18n="g_board">Leaderboard</h2>
     <ol class="board" id="g-board"></ol>
     <p class="note-small" data-i18n="g_note"></p>
     <p style="margin:.75rem 0 0"><button class="btn outline" type="button" id="g-clear"></button></p>
+    </div></div>
   </section>
 
   <footer>
@@ -228,15 +257,15 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
 (function(){
   var LI="https://www.linkedin.com/in/raj-dabholkar-111899286";
   /* Fill these in to show them in the Contact me popup. Leave empty to hide. WhatsApp: country code and number, digits only, e.g. 919876543210 */
-  var WHATSAPP="";
-  var EMAIL="";
+  var WHATSAPP="919653100362";
+  var EMAIL="work4.rajjj@gmail.com";
   var PAGES=["home","experience","education","skills","play"];
 
   /* ---------- text in both languages ---------- */
   var T={
     en:{
       nav_home:"Home",nav_exp:"Experience",nav_edu:"Education",nav_skills:"Skills",nav_play:"Play",
-      th_light:"Light",th_dark:"Dark",eyebrow:"Mumbai, India",role:"Marketing and Outreach at Finlatics",
+      th_light:"Light",th_dark:"Dark",v_phone:"Phone",v_desk:"Desktop",eyebrow:"Mumbai, India",role:"Marketing and Outreach at Finlatics",
       contact:"Contact me",see_exp:"See experience",about:"About",explore:"Explore",
       about1:"Hey there, Raj here. I completed my bachelor's degree in Marketing (B.M.S.) and I'm currently working for Finlatics.",
       about2:"I have experience in marketing and outreach, served as a Campus Ambassador at my college, and was part of the college Placement Cell.",
@@ -261,7 +290,7 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
     },
     hi:{
       nav_home:"होम",nav_exp:"अनुभव",nav_edu:"शिक्षा",nav_skills:"कौशल",nav_play:"खेलें",
-      th_light:"लाइट",th_dark:"डार्क",eyebrow:"मुंबई, भारत",role:"Finlatics में मार्केटिंग और आउटरीच",
+      th_light:"लाइट",th_dark:"डार्क",v_phone:"फ़ोन",v_desk:"डेस्कटॉप",eyebrow:"मुंबई, भारत",role:"Finlatics में मार्केटिंग और आउटरीच",
       contact:"संपर्क करें",see_exp:"अनुभव देखें",about:"परिचय",explore:"देखें",
       about1:"नमस्ते, मैं राज हूँ। मैंने मार्केटिंग (B.M.S.) में स्नातक की डिग्री पूरी की है और वर्तमान में Finlatics में काम कर रहा हूँ।",
       about2:"मुझे मार्केटिंग और आउटरीच का अनुभव है। मैं अपने कॉलेज में कैंपस एंबेसडर रहा हूँ और कॉलेज के प्लेसमेंट सेल का हिस्सा भी रहा हूँ।",
@@ -357,7 +386,7 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
   }
   document.addEventListener("click",function(ev){
     if(ev.target===dlg){dlg.close();return}
-    var t0=ev.target.closest("[data-exp],[data-edu],[data-open],[data-close],[data-copy],[data-lang],[data-theme-set]");
+    var t0=ev.target.closest("[data-exp],[data-edu],[data-open],[data-close],[data-copy],[data-lang],[data-theme-set],[data-view-set]");
     if(!t0)return;
     if(t0.hasAttribute("data-exp")){show(expHtml(EXP[+t0.getAttribute("data-exp")]),t0)}
     else if(t0.hasAttribute("data-edu")){show(eduHtml(EDU[+t0.getAttribute("data-edu")]),t0)}
@@ -365,6 +394,7 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
     else if(t0.hasAttribute("data-close")){dlg.close()}
     else if(t0.hasAttribute("data-lang")){setLang(t0.getAttribute("data-lang"))}
     else if(t0.hasAttribute("data-theme-set")){setTheme(t0.getAttribute("data-theme-set"))}
+    else if(t0.hasAttribute("data-view-set")){setView(t0.getAttribute("data-view-set"))}
     else if(t0.hasAttribute("data-copy")){
       var msg=document.getElementById("copied"),txt=t0.getAttribute("data-copy");
       var ok=function(){msg.hidden=false;msg.textContent=t("copied")};
@@ -388,6 +418,16 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
   var savedTheme=lsGet("rd-theme");
   if(savedTheme==="light"||savedTheme==="dark"){root.setAttribute("data-theme",savedTheme)}
   try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paintThemeBtns)}catch(e){}
+
+  /* ---------- view: phone / desktop ---------- */
+  var viewSaved=lsGet("rd-view");
+  function curView(){return (viewSaved==="phone"||viewSaved==="desktop")?viewSaved:(window.innerWidth>=900?"desktop":"phone")}
+  function paintView(){
+    var v=curView();root.setAttribute("data-view",v);
+    [].forEach.call(document.querySelectorAll("[data-view-set]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-view-set")===v?"true":"false")});
+  }
+  function setView(x){if(x!=="phone"&&x!=="desktop")return;viewSaved=x;lsSet("rd-view",x);paintView()}
+  window.addEventListener("resize",function(){if(viewSaved!=="phone"&&viewSaved!=="desktop")paintView()});
 
   /* ---------- game: Lead Catcher ---------- */
   var KEY="rd-lead-catcher-v1", NAMEKEY="rd-lead-catcher-name";
@@ -499,6 +539,6 @@ dialog::backdrop{background:rgba(8,13,19,.6)}
     window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",go);
-  applyLang();paint();go();
+  paintView();applyLang();paint();go();
 })();
 </script>
