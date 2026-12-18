@@ -1,0 +1,588 @@
+<title>Raj Dabholkar</title>
+<meta name="claude:search" content="Personal portfolio website of Raj Dabholkar, a Mumbai marketing and outreach professional. Blue and white design with a hero profile card, skills strip, and separate pages for experience, education, skills and a 15 second tap game called Lead Catcher. Short titles open detail popups, with a Contact me popup. English and Hindi, light and dark mode, a layout that adapts to phone and desktop screens.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: floating nav row, hero with dark profile card, skills strip, then one page at a time (hash routes). Palette: white, deep blue, sky blue. */
+:root{
+  --bg:#F4F7FD; --surface:#FFFFFF; --fg:#0F1B33; --muted:#5A6882; --line:#DCE5F5; --line2:#C6D3EA;
+  --dark:#0F2A5C; --dark-fg:#FFFFFF; --dark-muted:#C3D0EA;
+  --lime:#7FB2FF; --mark:#3F7DE8; --accent-text:#1D5BD6;
+  --chip:#EAF1FD; --chip-line:#D9E5F8; --chip-fg:#2F4F86; --soft:#E1ECFC;
+  --btn-bg:#0F2A5C; --btn-fg:#FFFFFF; --btn-hover:#1C3F82;
+  --shadow:0 22px 60px rgba(21,58,130,.10);
+  --font:'Inter','Noto Sans Devanagari',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1220;--surface:#111C30;--fg:#E8EEFA;--muted:#9AAAC6;--line:#22324F;--line2:#344B73;--dark:#162C52;--dark-fg:#FFFFFF;--dark-muted:#BCCBE6;--lime:#7FB2FF;--mark:#7FB2FF;--accent-text:#8DBBFF;--chip:#17253F;--chip-line:#27395C;--chip-fg:#C9DAF7;--soft:#182A4A;--btn-bg:#7FB2FF;--btn-fg:#0A1220;--btn-hover:#A3C8FF;--shadow:0 22px 60px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1220;--surface:#111C30;--fg:#E8EEFA;--muted:#9AAAC6;--line:#22324F;--line2:#344B73;--dark:#162C52;--dark-fg:#FFFFFF;--dark-muted:#BCCBE6;--lime:#7FB2FF;--mark:#7FB2FF;--accent-text:#8DBBFF;--chip:#17253F;--chip-line:#27395C;--chip-fg:#C9DAF7;--soft:#182A4A;--btn-bg:#7FB2FF;--btn-fg:#0A1220;--btn-hover:#A3C8FF;--shadow:0 22px 60px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;padding-bottom:1rem}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+:root[lang="hi"] :is(h1,h2,h3,.brand,.kicker,.eyebrow,.card-label,.ticker,.card-foot){letter-spacing:0;text-transform:none}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+
+/* nav: phone is brand + button, then links, then switches */
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding-block:1rem .5rem}
+.brand{order:1;margin-right:auto;font-weight:800;letter-spacing:-.06em;font-size:21px}
+.brand span{color:var(--accent-text)}
+.nav-cta{order:2}
+.navlinks{order:3;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.1rem 1.4rem;font-size:13px;color:var(--muted)}
+.navlinks a{padding:.45rem 0;border-bottom:2px solid transparent}
+.navlinks a:hover{color:var(--fg)}
+.navlinks a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--mark)}
+.tools{order:4;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.5rem}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:12px;font-weight:700;padding:.4rem .8rem;border:0;background:transparent;color:var(--fg);cursor:pointer;touch-action:manipulation}
+.seg button[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-fg)}
+.seg button:focus-visible{outline-offset:-3px}
+
+.nav-cta,.btn{border:0;border-radius:999px;padding:13px 19px;background:var(--btn-bg);color:var(--btn-fg);font:inherit;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:.2s;touch-action:manipulation;text-decoration:none}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);background:var(--btn-hover)}
+.btn.light{background:transparent;color:var(--fg);border:1px solid var(--line2)}
+.btn.light:hover{background:var(--chip)}
+
+/* hero */
+.hero{padding:30px 0 44px;display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:30px;padding:8px 12px;font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.dot{height:7px;width:7px;border-radius:50%;background:var(--mark);box-shadow:0 0 0 4px var(--soft)}
+.hero h1{font-size:clamp(46px,13vw,72px);line-height:.98;letter-spacing:-.075em;margin:22px 0 18px;max-width:720px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent-text)}
+.role-line{font-size:18px;font-weight:700;margin:0 0 10px}
+.intro{max-width:560px;color:var(--muted);line-height:1.8;font-size:16px;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.profile-card{background:var(--dark);border-radius:25px;padding:27px;color:var(--dark-fg);min-height:300px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.profile-card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--lime);right:-105px;top:-95px;opacity:.95}
+.monogram{height:86px;width:86px;border-radius:24px;background:var(--lime);color:#0A1B3D;display:grid;place-items:center;font-size:32px;font-weight:900;letter-spacing:-.08em;position:relative}
+.card-label{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#A9B9D6;margin-top:44px}
+.profile-card h2{font-size:26px;letter-spacing:-.04em;margin:9px 0;font-weight:800}
+.profile-card p{font-size:13px;color:var(--dark-muted);line-height:1.6;max-width:260px;margin:0}
+.card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.14);padding-top:17px;margin-top:24px;color:#D3DEF2;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.arrow{font-size:20px;color:var(--lime)}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 0;display:flex;justify-content:flex-start;gap:12px 24px;flex-wrap:wrap;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* sections */
+.section{padding:48px 0 56px}
+.section-head{display:block;margin-bottom:28px}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text);font-weight:800}
+.section h2{font-size:clamp(32px,9vw,52px);letter-spacing:-.065em;line-height:1.04;margin:12px 0 0;font-weight:800}
+.section-head p{max-width:380px;color:var(--muted);line-height:1.7;font-size:14px;margin:14px 0 0}
+.about-grid,.play-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.about-grid>*,.play-grid>*{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+.panel h3{font-size:18px;letter-spacing:-.03em;margin:0 0 13px;font-weight:800}
+.panel p{color:var(--muted);line-height:1.8;font-size:14px;margin:0 0 12px}
+.links{display:grid;gap:10px}
+.link{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--chip);border:1px solid var(--chip-line);border-radius:13px;padding:15px;font-weight:700;font-size:14px}
+.link:hover{border-color:var(--mark)}
+.link span{color:var(--accent-text)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:12px;background:var(--chip);border:1px solid var(--chip-line);border-radius:30px;padding:8px 12px;color:var(--chip-fg)}
+.panel>.tags{margin-top:0}
+.skills-tags .tag{font-size:14px;padding:10px 16px}
+
+/* experience timeline */
+.timeline{list-style:none;margin:0 0 0 8px;padding:0 0 0 27px;border-left:1px solid var(--line2)}
+.titem{position:relative;padding:0 0 12px}
+.titem:last-child{padding-bottom:0}
+.titem:before{content:"";position:absolute;left:-33px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--mark);border:3px solid var(--surface)}
+.tcard,.ecard{width:100%;text-align:left;font:inherit;color:inherit;background:var(--chip);border:1px solid var(--chip-line);border-radius:14px;padding:15px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tcard:hover,.ecard:hover{border-color:var(--mark)}
+.tn{font-weight:800;font-size:16px;letter-spacing:-.03em;min-width:0}
+.go{font-size:12px;font-weight:800;color:var(--accent-text);white-space:nowrap}
+.now-tag{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--lime);color:#0A1B3D;padding:2px 8px;border-radius:30px;margin-left:8px;vertical-align:2px;font-weight:800}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.ecard{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:140px;background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:22px}
+
+/* contact band */
+.cb{padding-top:8px}
+.contact{background:var(--dark);color:var(--dark-fg);border-radius:28px;padding:32px}
+.contact .kicker{color:var(--lime)}
+.contact h2{font-size:clamp(32px,8vw,52px);letter-spacing:-.06em;line-height:1.03;margin:12px 0;font-weight:800}
+.contact p{color:var(--dark-muted);font-size:14px;line-height:1.7;max-width:470px;margin:0}
+.contact .btn{background:var(--lime);color:#0A1B3D;margin-top:18px}
+.contact .btn:hover{background:#A3C8FF}
+footer{padding-block:28px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 20px;color:var(--muted);font-size:11px}
+.social{display:flex;gap:18px}
+.tl{font:inherit;font-size:11px;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+/* game */
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem;text-align:center}
+.hud span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hud b{font-size:1.9rem;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:380px;margin:0 auto}
+.cell{aspect-ratio:1;border-radius:16px;border:1px solid var(--chip-line);background:var(--chip);cursor:pointer;padding:0;touch-action:manipulation}
+.cell.on{background:var(--lime);border-color:var(--mark);box-shadow:0 0 0 4px var(--soft)}
+.cell:disabled{cursor:default;opacity:.6}
+.form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-top:1.1rem}
+.form label{display:block;font-size:12px;color:var(--muted);margin-bottom:.25rem}
+.form .f{flex:1 1 180px;min-width:0}
+input[type=text]{width:100%;font:inherit;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--line2);background:var(--bg);color:var(--fg)}
+.msg{min-height:1.5rem;margin:.9rem 0 0;font-size:14px;color:var(--fg)}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.board li{display:grid;grid-template-columns:2rem 1fr auto;gap:.6rem;align-items:baseline;background:var(--chip);border:1px solid var(--chip-line);border-radius:12px;padding:.65rem .85rem;min-width:0}
+.board .r{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.board .n{font-weight:700;overflow-wrap:anywhere}
+.board .n small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.board .s{font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);font-size:14px}
+.note-small{font-size:12px;color:var(--muted);margin:.9rem 0 .75rem}
+
+/* popup */
+dialog{border:0;padding:0;border-radius:22px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 48px);background:var(--surface);color:var(--fg);box-shadow:0 25px 90px rgba(0,0,0,.4);overflow:auto}
+dialog::backdrop{background:rgba(6,12,26,.76)}
+.dlg{padding:30px;position:relative}
+.dlg .kicker{margin:0 0 .3rem}
+.dlg h3{font-size:25px;letter-spacing:-.05em;margin:5px 0 10px;padding-right:2.5rem;font-weight:800}
+.dlg .org{font-size:14px;color:var(--muted);line-height:1.7;margin:0}
+.dlg dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1rem;margin:1.1rem 0 0;font-size:13px}
+.dlg dt{color:var(--muted)}
+.dlg dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.dlg .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.1rem 0 0;font-weight:700}
+.dlg .note{margin:1.1rem 0 0;padding:.75rem .9rem;background:var(--soft);border-radius:12px;font-size:13px;line-height:1.6}
+.dlg .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+.dlg .btn{margin:0}
+.x{position:absolute;top:15px;right:17px;width:32px;height:32px;border-radius:50%;border:0;background:var(--chip);color:var(--fg);font-size:18px;cursor:pointer;line-height:1}
+
+/* responsive: the layout adapts to the screen width on its own */
+@media (min-width:760px){
+  dialog{width:min(480px,calc(100vw - 32px))}
+  .hero{grid-template-columns:1.25fr .75fr;gap:55px;padding:56px 0 66px}
+  .hero h1{font-size:clamp(48px,7vw,82px)}
+  .profile-card{min-height:350px}
+  .ticker{justify-content:space-between}
+  .section{padding:80px 0}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}
+  .section-head p{margin:0}
+  .about-grid,.play-grid{grid-template-columns:1fr 1fr}
+  .contact{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:48px}
+  .contact .btn{margin-top:0}
+  footer{flex-wrap:nowrap}
+}
+@media (min-width:900px){
+  .brand{margin-right:0}
+  .navlinks{order:2;flex:1 1 auto;justify-content:center;gap:.1rem 27px}
+  .tools{order:3;flex:0 0 auto}
+  .nav-cta{order:4}
+  .nav{height:82px;padding-block:0;flex-wrap:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}}
+</style>
+
+<header class="wrap nav">
+  <a class="brand" href="#home">RAJ<span>.</span></a>
+  <button class="nav-cta" type="button" data-open="connect" data-i18n="contact">Contact me ↗</button>
+  <nav class="navlinks" id="nav" aria-label="Pages">
+    <a href="#home" data-i18n="nav_home">Home</a><a href="#experience" data-i18n="nav_exp">Experience</a><a href="#education" data-i18n="nav_edu">Education</a><a href="#skills" data-i18n="nav_skills">Skills</a><a href="#play" data-i18n="nav_play">Play</a>
+  </nav>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="hi">हिं</button>
+    </div>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="light" data-i18n="th_light">Light</button><button type="button" data-theme-set="dark" data-i18n="th_dark">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section data-page="home">
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Mumbai, India</span></div>
+        <h1>Raj<br><em>Dabholkar</em></h1>
+        <p class="role-line" data-i18n="role">Marketing and Outreach at Finlatics</p>
+        <p class="intro" data-i18n="hero_intro"></p>
+        <div class="actions">
+          <button class="btn" type="button" data-open="connect" data-i18n="contact">Contact me ↗</button>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="monogram" aria-hidden="true">RD</div>
+        <div class="card-label" data-i18n="card_label">Personal portfolio</div>
+        <h2>Raj Dabholkar</h2>
+        <p data-i18n="card_p"></p>
+        <div class="card-foot"><span data-i18n="card_foot">Based in Mumbai</span><span class="arrow" aria-hidden="true">↗</span></div>
+      </aside>
+    </div>
+    <div class="ticker" id="ticker"></div>
+    <div class="section">
+      <div class="section-head"><div><div class="kicker" data-i18n="about_k">About me</div><h2 data-i18n="about_h">A little about me.</h2></div></div>
+      <div class="about-grid">
+        <article class="panel">
+          <h3 data-i18n="about">About</h3>
+          <p data-i18n="about1"></p>
+          <p data-i18n="about2"></p>
+          <p data-i18n="about3"></p>
+          <p data-i18n="about_lang"></p>
+        </article>
+        <article class="panel">
+          <h3 data-i18n="explore">Explore</h3>
+          <div class="links">
+            <a class="link" href="#experience"><b data-i18n="nav_exp">Experience</b><span>↗</span></a>
+            <a class="link" href="#education"><b data-i18n="nav_edu">Education</b><span>↗</span></a>
+            <a class="link" href="#skills"><b data-i18n="nav_skills">Skills</b><span>↗</span></a>
+            <a class="link" href="#play"><b data-i18n="tile_play">Play Lead Catcher</b><span>↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="experience" class="section" hidden>
+    <div class="section-head"><div><div class="kicker" data-i18n="exp_k">Experience</div><h2 data-i18n="exp_h">Roles and internships.</h2></div><p data-i18n="sub_exp"></p></div>
+    <div class="panel"><ol class="timeline" id="route"></ol></div>
+  </section>
+
+  <section data-page="education" class="section" hidden>
+    <div class="section-head"><div><div class="kicker" data-i18n="edu_k">Education</div><h2 data-i18n="edu_h">My education.</h2></div><p data-i18n="sub_edu"></p></div>
+    <div class="projects" id="edu"></div>
+  </section>
+
+  <section data-page="skills" class="section" hidden>
+    <div class="section-head"><div><div class="kicker" data-i18n="skills_k">Skills</div><h2 data-i18n="skills_h">What I work with.</h2></div><p data-i18n="sub_skills"></p></div>
+    <div class="panel"><div class="tags skills-tags" id="skills"></div></div>
+  </section>
+
+  <section data-page="play" class="section" hidden>
+    <div class="section-head"><div><div class="kicker" data-i18n="play_k">Play</div><h2 data-i18n="g_title">Lead Catcher</h2></div><p data-i18n="g_sub"></p></div>
+    <div class="play-grid">
+      <div class="panel">
+        <div class="hud">
+          <div><span data-i18n="g_time">Time</span><b id="g-time">15.0</b></div>
+          <div><span data-i18n="g_score">Score</span><b id="g-score">0</b></div>
+          <div><span data-i18n="g_miss">Misses</span><b id="g-miss">0</b></div>
+        </div>
+        <div class="grid" id="g-grid" role="group" aria-label="Game board"></div>
+        <div class="form">
+          <div class="f"><label for="g-name" data-i18n="g_name">Your name</label><input id="g-name" type="text" maxlength="20" autocomplete="off" data-i18n-ph="g_ph"></div>
+          <button class="btn" type="button" id="g-start"></button>
+          <button class="btn" type="button" id="g-save" hidden data-i18n="g_save">Save score</button>
+        </div>
+        <p class="msg" id="g-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="g_board">Leaderboard</h3>
+        <ol class="board" id="g-board"></ol>
+        <p class="note-small" data-i18n="g_note"></p>
+        <button class="btn light" type="button" id="g-clear"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap cb">
+  <div class="contact">
+    <div>
+      <div class="kicker" data-i18n="cb_k">Contact</div>
+      <h2 data-i18n="cb_h">Let's talk.</h2>
+      <p data-i18n="cb_p"></p>
+    </div>
+    <div><button class="btn" type="button" data-open="connect" data-i18n="contact">Contact me ↗</button></div>
+  </div>
+</div>
+<footer class="wrap">
+  <span data-i18n="f_copy">© 2026 Raj Dabholkar · Personal portfolio</span>
+  <div class="social"><a href="https://www.linkedin.com/in/raj-dabholkar-111899286" target="_blank" rel="noopener">LinkedIn ↗</a><button class="tl" type="button" data-top data-i18n="f_top">Back to top ↑</button></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="dlg" id="dlg-body"></div></dialog>
+
+<script>
+(function(){
+  var LI="https://www.linkedin.com/in/raj-dabholkar-111899286";
+  /* Fill these in to show them in the Contact me popup. Leave empty to hide. WhatsApp: country code and number, digits only, e.g. 919876543210 */
+  var WHATSAPP="";
+  var EMAIL="work4.rajjj@gmail.com";
+  var PAGES=["home","experience","education","skills","play"];
+
+  /* ---------- text in both languages ---------- */
+  var T={
+    en:{
+      nav_home:"Home",nav_exp:"Experience",nav_edu:"Education",nav_skills:"Skills",nav_play:"Play",
+      th_light:"Light",th_dark:"Dark",eyebrow:"Mumbai, India",role:"Marketing and Outreach at Finlatics",
+      contact:"Contact me ↗",hero_intro:"I work in marketing and outreach, with experience in content, social media and campus programs.",btn_li:"View LinkedIn ↗",
+      card_label:"Personal portfolio",card_p:"Marketing and Outreach at Finlatics. B.M.S. graduate in Marketing.",card_foot:"Based in Mumbai",
+      about_k:"About me",about_h:"A little about me.",about:"About",explore:"Explore",
+      about1:"Hey there, Raj here. I completed my bachelor's degree in Marketing (B.M.S.) and I'm currently working for Finlatics.",
+      about2:"I have experience in marketing and outreach, served as a Campus Ambassador at my college, and was part of the college Placement Cell.",
+      about3:"I volunteered with NSS and NCC through school and college, and I'm an active blood donor. Outside work I enjoy fitness, writing, movies, football and travelling, and I believe in work-life balance.",
+      about_lang:"Languages I know: Marathi, Konkani, English, Hindi and Gujarati.",
+      tile_play:"Play Lead Catcher",view:"View details ↗",
+      exp_k:"Experience",exp_h:"Roles and internships.",edu_k:"Education",edu_h:"My education.",skills_k:"Skills",skills_h:"What I work with.",play_k:"Play",
+      sub_exp:"Tap a role for details.",sub_edu:"Tap an entry for details.",sub_skills:"Skills I've built through marketing roles, internships and campus work.",
+      present:"Present",k_exp:"Experience",k_edu:"Education",k_contact:"Contact",
+      f_type:"Type",f_dates:"Dates",f_dur:"Duration",f_loc:"Location",f_skills:"Skills",f_grade:"Grade",f_act:"Activities",
+      see_li:"See on LinkedIn ↗",close:"Close",c_title:"Contact me",c_sub:"Happy to hear from you.",
+      c_wa:"WhatsApp",c_mail:"Email",c_li:"LinkedIn",c_open_li:"LinkedIn ↗",c_copy_num:"Copy number",c_copy_mail:"Copy email",c_copy_li:"Copy LinkedIn link",
+      copied:"Copied.",copy_fail:"Copy didn't work. Here it is: ",
+      cb_k:"Contact",cb_h:"Let's talk.",cb_p:"Happy to hear from you. Tap the button to see how to reach me.",
+      f_copy:"© 2026 Raj Dabholkar · Personal portfolio",f_top:"Back to top ↑",
+      g_title:"Lead Catcher",g_sub:"Catch as many leads as you can in 15 seconds. Tap the glowing square before it moves. Add your name to save your score and the time you played.",
+      g_time:"Time",g_score:"Score",g_miss:"Misses",g_name:"Your name",g_ph:"Type your name",g_start:"Start game",g_again:"Play again",g_save:"Save score",
+      g_board:"Leaderboard",g_note:"Scores are saved on this device and browser only, so each visitor sees their own board.",
+      g_clear:"Clear scores on this device",g_clear2:"Tap again to clear all scores",g_empty:"No scores yet. Be the first to play.",
+      g_played:"Played",g_misses:"misses",g_pts:"pts",
+      m_idle:"Type your name, then press Start.",m_go:"Go! Tap the glowing square.",m_stop:"Game stopped. Press Start to play again.",
+      m_done_saved:"Time's up, {n}! You scored {s} and your score is saved.",m_done_name:"Time's up! You scored {s}. Add your name and tap Save score to record it.",
+      m_need:"Please type your name first, then tap Save score.",m_saved:"Saved for {n} with {s} points."
+    },
+    hi:{
+      nav_home:"होम",nav_exp:"अनुभव",nav_edu:"शिक्षा",nav_skills:"कौशल",nav_play:"खेलें",
+      th_light:"लाइट",th_dark:"डार्क",eyebrow:"मुंबई, भारत",role:"Finlatics में मार्केटिंग और आउटरीच",
+      contact:"संपर्क करें ↗",hero_intro:"मैं मार्केटिंग और आउटरीच में काम करता हूँ, और मुझे कंटेंट, सोशल मीडिया और कैंपस कार्यक्रमों का अनुभव है।",btn_li:"LinkedIn देखें ↗",
+      card_label:"पर्सनल पोर्टफोलियो",card_p:"Finlatics में मार्केटिंग और आउटरीच। मार्केटिंग में B.M.S. स्नातक।",card_foot:"मुंबई में",
+      about_k:"मेरे बारे में",about_h:"थोड़ा मेरे बारे में।",about:"परिचय",explore:"देखें",
+      about1:"नमस्ते, मैं राज हूँ। मैंने मार्केटिंग (B.M.S.) में स्नातक की डिग्री पूरी की है और वर्तमान में Finlatics में काम कर रहा हूँ।",
+      about2:"मुझे मार्केटिंग और आउटरीच का अनुभव है। मैं अपने कॉलेज में कैंपस एंबेसडर रहा हूँ और कॉलेज के प्लेसमेंट सेल का हिस्सा भी रहा हूँ।",
+      about3:"मैंने स्कूल और कॉलेज के दिनों में NSS और NCC में स्वयंसेवा की है और मैं एक सक्रिय रक्तदाता हूँ। काम के बाहर मुझे फ़िटनेस, लेखन, फ़िल्में, फ़ुटबॉल और यात्रा पसंद है, और मैं वर्क-लाइफ़ बैलेंस में विश्वास रखता हूँ।",
+      about_lang:"मैं ये भाषाएँ जानता हूँ: मराठी, कोंकणी, अंग्रेज़ी, हिंदी और गुजराती।",
+      tile_play:"लीड कैचर खेलें",view:"विवरण देखें ↗",
+      exp_k:"अनुभव",exp_h:"भूमिकाएँ और इंटर्नशिप।",edu_k:"शिक्षा",edu_h:"मेरी शिक्षा।",skills_k:"कौशल",skills_h:"मैं किन चीज़ों पर काम करता हूँ।",play_k:"खेलें",
+      sub_exp:"विवरण के लिए किसी भूमिका पर टैप करें।",sub_edu:"विवरण के लिए किसी प्रविष्टि पर टैप करें।",sub_skills:"मार्केटिंग भूमिकाओं, इंटर्नशिप और कैंपस के काम से सीखे हुए कौशल।",
+      present:"वर्तमान",k_exp:"अनुभव",k_edu:"शिक्षा",k_contact:"संपर्क",
+      f_type:"प्रकार",f_dates:"अवधि",f_dur:"कुल समय",f_loc:"स्थान",f_skills:"कौशल",f_grade:"ग्रेड",f_act:"गतिविधियाँ",
+      see_li:"LinkedIn पर देखें ↗",close:"बंद करें",c_title:"संपर्क करें",c_sub:"आपसे बात करके खुशी होगी।",
+      c_wa:"WhatsApp",c_mail:"ईमेल",c_li:"LinkedIn",c_open_li:"LinkedIn ↗",c_copy_num:"नंबर कॉपी करें",c_copy_mail:"ईमेल कॉपी करें",c_copy_li:"LinkedIn लिंक कॉपी करें",
+      copied:"कॉपी हो गया।",copy_fail:"कॉपी नहीं हुआ। यह रहा: ",
+      cb_k:"संपर्क",cb_h:"बात करते हैं।",cb_p:"आपसे बात करके खुशी होगी। मुझसे संपर्क करने का तरीका देखने के लिए बटन दबाएँ।",
+      f_copy:"© 2026 Raj Dabholkar · पर्सनल पोर्टफोलियो",f_top:"ऊपर जाएँ ↑",
+      g_title:"लीड कैचर",g_sub:"15 सेकंड में जितने हो सके उतने लीड पकड़ें। चमकते हुए वर्ग के हिलने से पहले उस पर टैप करें। अपना स्कोर और खेलने का समय सेव करने के लिए अपना नाम जोड़ें।",
+      g_time:"समय",g_score:"स्कोर",g_miss:"चूक",g_name:"आपका नाम",g_ph:"अपना नाम लिखें",g_start:"खेल शुरू करें",g_again:"फिर खेलें",g_save:"स्कोर सेव करें",
+      g_board:"लीडरबोर्ड",g_note:"स्कोर केवल इसी डिवाइस और ब्राउज़र में सेव होते हैं, इसलिए हर विज़िटर को अपना ही बोर्ड दिखता है।",
+      g_clear:"इस डिवाइस के स्कोर मिटाएँ",g_clear2:"सभी स्कोर मिटाने के लिए फिर टैप करें",g_empty:"अभी कोई स्कोर नहीं है। सबसे पहले खेलें।",
+      g_played:"खेला गया",g_misses:"चूक",g_pts:"अंक",
+      m_idle:"अपना नाम लिखें, फिर Start दबाएँ।",m_go:"शुरू! चमकते हुए वर्ग पर टैप करें।",m_stop:"खेल रोक दिया गया। दोबारा खेलने के लिए Start दबाएँ।",
+      m_done_saved:"समय समाप्त, {n}! आपका स्कोर {s} है और सेव हो गया है।",m_done_name:"समय समाप्त! आपका स्कोर {s} है। रिकॉर्ड करने के लिए नाम जोड़ें और स्कोर सेव करें पर टैप करें।",
+      m_need:"कृपया पहले अपना नाम लिखें, फिर स्कोर सेव करें पर टैप करें।",m_saved:"{n} के लिए {s} अंक सेव हो गए।"
+    }
+  };
+  function D(en,hi){return {en:en,hi:hi}}
+  var EXP=[
+    {t:D("Marketing and Outreach","मार्केटिंग और आउटरीच"),o:D("Finlatics","Finlatics"),type:D("Full-time","पूर्णकालिक"),when:D("Jun 2026 – Present","जून 2026 – वर्तमान"),start:[2026,5],len:D("7 months so far","अब तक 7 महीने"),loc:D("Mumbai, Maharashtra, India · On-site","मुंबई, महाराष्ट्र, भारत · ऑन-साइट"),skills:[D("Marketing Strategy","मार्केटिंग रणनीति"),D("Social Media Marketing","सोशल मीडिया मार्केटिंग")],more:D("6 more skills are listed on LinkedIn.","6 और कौशल LinkedIn पर सूचीबद्ध हैं।"),now:true},
+    {t:D("Placement Cell Coordinator","प्लेसमेंट सेल कोऑर्डिनेटर"),o:D("Malini Kishor Sanghvi College Alumni Association","Malini Kishor Sanghvi College Alumni Association"),type:D("Full-time","पूर्णकालिक"),when:D("Jul 2024 – Mar 2026","जुलाई 2024 – मार्च 2026"),len:D("1 yr 9 mos","1 वर्ष 9 महीने"),loc:D("Hybrid","हाइब्रिड"),skills:[D("Marketing","मार्केटिंग"),D("Event Planning","इवेंट प्लानिंग")]},
+    {t:D("Campus Ambassador","कैंपस एंबेसडर"),o:D("DropBy","DropBy"),type:D("Internship","इंटर्नशिप"),when:D("Jul 2025 – Oct 2025","जुलाई 2025 – अक्टूबर 2025"),len:D("4 mos","4 महीने"),loc:D("On-site","ऑन-साइट"),skills:[D("Marketing Strategy","मार्केटिंग रणनीति"),D("Social Media Marketing","सोशल मीडिया मार्केटिंग")],docs:D("A completion letter is attached to this role on LinkedIn.","इस भूमिका के साथ LinkedIn पर एक कम्प्लीशन लेटर लगा है।")},
+    {t:D("Marketing Intern","मार्केटिंग इंटर्न"),o:D("eStatus","eStatus"),type:D("Internship","इंटर्नशिप"),when:D("Jun 2025 – Aug 2025","जून 2025 – अगस्त 2025"),len:D("3 mos","3 महीने"),loc:D("India · Remote","भारत · रिमोट"),skills:[D("Facebook Marketing","फ़ेसबुक मार्केटिंग"),D("Odoo","Odoo")],docs:D("An internship certificate and letter are attached to this role on LinkedIn.","इस भूमिका के साथ LinkedIn पर इंटर्नशिप सर्टिफ़िकेट और पत्र लगा है।")},
+    {t:D("Amigo","अमीगो"),o:D("InAmigos Foundation (IAF)","InAmigos Foundation (IAF)"),type:D("Full-time","पूर्णकालिक"),when:D("May 2025 – Jun 2025","मई 2025 – जून 2025"),len:D("2 mos","2 महीने"),loc:D("India","भारत"),skills:[D("Blog writing","ब्लॉग लेखन"),D("Content writing","कंटेंट राइटिंग")],docs:D("A certificate of internship and a letter are attached to this role on LinkedIn.","इस भूमिका के साथ LinkedIn पर इंटर्नशिप सर्टिफ़िकेट और पत्र लगा है।")}
+  ];
+  var EDU=[
+    {t:D("B.M.S., Business Management – Marketing","बी.एम.एस., बिज़नेस मैनेजमेंट – मार्केटिंग"),o:D("Ritambara Vishwa Vidyapeeth's Malini Kishor College of Commerce and Economics","Ritambara Vishwa Vidyapeeth's Malini Kishor College of Commerce and Economics"),when:D("Jun 2023 – Apr 2026","जून 2023 – अप्रैल 2026"),grade:D("CGPI 8.48 / 10","CGPI 8.48 / 10"),act:D("NSS, Placement Cell","NSS, प्लेसमेंट सेल")},
+    {t:D("Junior College, Commerce","जूनियर कॉलेज, कॉमर्स"),o:D("Ritambara Vishwa Vidyapeeth's Malini Kishor College of Commerce and Economics","Ritambara Vishwa Vidyapeeth's Malini Kishor College of Commerce and Economics"),when:D("Jun 2021 – Mar 2023","जून 2021 – मार्च 2023"),grade:D("SYJC 75.33%","SYJC 75.33%")},
+    {t:D("Bombay Cambridge International School","Bombay Cambridge International School"),o:D("Andheri East","अंधेरी (पूर्व)"),when:D("Jun 2009 – Apr 2021","जून 2009 – अप्रैल 2021"),grade:D("10th Boards 77.00%","10वीं बोर्ड 77.00%"),act:D("NCC","NCC")}
+  ];
+  var SKILLS=[D("AI Prompting","एआई प्रॉम्प्टिंग"),D("Presentations","प्रेजेंटेशन"),D("Outreach","आउटरीच"),D("Lead Generation","लीड जनरेशन"),D("Social Media Marketing","सोशल मीडिया मार्केटिंग"),D("Content Writing","कंटेंट राइटिंग"),D("Email Marketing","ईमेल मार्केटिंग"),D("Excel","एक्सेल"),D("Market Research","मार्केट रिसर्च"),D("Strategy Planning & Development","रणनीति योजना और विकास"),D("Time Management","समय प्रबंधन")];
+
+  function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var lang=lsGet("rd-lang");
+  if(lang!=="en"&&lang!=="hi"){lang=((navigator.language||"").toLowerCase().indexOf("hi")===0)?"hi":"en"}
+  function t(k,p){var s=(T[lang][k]!==undefined?T[lang][k]:T.en[k])||"";if(p){for(var q in p){s=s.split("{"+q+"}").join(p[q])}}return s}
+  function L(o){return o[lang]}
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+  var dlg=document.getElementById("dlg"),body=document.getElementById("dlg-body"),lastBtn=null;
+  function row(k,v){return v?"<dt>"+esc(k)+"</dt><dd>"+esc(v)+"</dd>":""}
+  function tags(a){return '<div class="tags">'+a.map(function(s){return '<span class="tag">'+esc(L(s))+"</span>"}).join("")+"</div>"}
+  function show(html,btn){
+    lastBtn=btn||null;
+    body.innerHTML='<button class="x" type="button" aria-label="'+esc(t("close"))+'" data-close>&times;</button>'+html;
+    if(!dlg.open){ if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute("open","")} }
+    body.querySelector(".x").focus();
+  }
+  var route=document.getElementById("route"),eduEl=document.getElementById("edu"),skillsEl=document.getElementById("skills"),tickerEl=document.getElementById("ticker");
+  function renderLists(){
+    route.innerHTML="";eduEl.innerHTML="";skillsEl.innerHTML="";tickerEl.innerHTML="";
+    EXP.forEach(function(e,i){
+      var li=document.createElement("li");li.className="titem";
+      li.innerHTML='<button class="tcard" type="button" data-exp="'+i+'"><span class="tn">'+esc(L(e.t))+(e.now?'<span class="now-tag">'+esc(t("present"))+'</span>':"")+'</span><span class="go">'+esc(t("view"))+'</span></button>';
+      route.appendChild(li);
+    });
+    EDU.forEach(function(e,i){
+      var b=document.createElement("button");b.type="button";b.className="ecard";b.setAttribute("data-edu",i);
+      b.innerHTML='<span class="tn">'+esc(L(e.t))+'</span><span class="go">'+esc(t("view"))+'</span>';
+      eduEl.appendChild(b);
+    });
+    SKILLS.forEach(function(s){var sp=document.createElement("span");sp.className="tag";sp.textContent=L(s);skillsEl.appendChild(sp)});
+    [2,3,4,5].forEach(function(i){var sp=document.createElement("span");sp.textContent=L(SKILLS[i]);tickerEl.appendChild(sp)});
+  }
+  /* Current role: counts months from its start date (month 5 = June), the same way LinkedIn does, so it updates by itself */
+  function dur(e){
+    if(!e.start)return L(e.len);
+    var n=new Date(),m=(n.getFullYear()-e.start[0])*12+(n.getMonth()-e.start[1])+1;if(m<1)m=1;
+    var y=Math.floor(m/12),r=m%12,a=[];
+    if(lang==="hi"){if(y)a.push(y+" वर्ष");if(r)a.push(r+" महीने");return "अब तक "+a.join(" ")}
+    if(y)a.push(y+(y>1?" yrs":" yr"));if(r)a.push(r+(r>1?" mos":" mo"));return a.join(" ")+" so far";
+  }
+  function expHtml(e){
+    return '<div class="kicker">'+esc(t("k_exp"))+'</div><h3 id="dlg-title">'+esc(L(e.t))+'</h3><p class="org">'+esc(L(e.o))+'</p><dl>'+row(t("f_type"),L(e.type))+row(t("f_dates"),L(e.when))+row(t("f_dur"),dur(e))+row(t("f_loc"),L(e.loc))+'</dl>'+
+      '<p class="lab">'+esc(t("f_skills"))+'</p>'+tags(e.skills)+
+      (e.more?'<p class="note">'+esc(L(e.more))+'</p>':"")+(e.docs?'<p class="note">'+esc(L(e.docs))+'</p>':"")+
+      '<div class="row"><a class="btn" href="'+LI+'" target="_blank" rel="noopener">'+esc(t("see_li"))+'</a><button class="btn light" type="button" data-close>'+esc(t("close"))+'</button></div>';
+  }
+  function eduHtml(e){
+    return '<div class="kicker">'+esc(t("k_edu"))+'</div><h3 id="dlg-title">'+esc(L(e.t))+'</h3><p class="org">'+esc(L(e.o))+'</p><dl>'+row(t("f_dates"),L(e.when))+row(t("f_grade"),L(e.grade))+row(t("f_act"),e.act?L(e.act):"")+'</dl><div class="row"><button class="btn light" type="button" data-close>'+esc(t("close"))+'</button></div>';
+  }
+  function connectHtml(){
+    var wa=WHATSAPP.replace(/\D/g,"");
+    var h='<div class="kicker">'+esc(t("k_contact"))+'</div><h3 id="dlg-title">'+esc(t("c_title"))+'</h3><p class="org">'+esc(t("c_sub"))+'</p><dl>';
+    if(wa){h+='<dt>'+esc(t("c_wa"))+'</dt><dd>+'+esc(wa)+'</dd>'}
+    if(EMAIL){h+='<dt>'+esc(t("c_mail"))+'</dt><dd>'+esc(EMAIL)+'</dd>'}
+    h+='<dt>'+esc(t("c_li"))+'</dt><dd>raj-dabholkar</dd></dl><div class="row">';
+    if(wa){h+='<a class="btn" href="https://wa.me/'+encodeURIComponent(wa)+'" target="_blank" rel="noopener">'+esc(t("c_wa"))+'</a>'}
+    if(EMAIL){h+='<a class="btn" href="mailto:'+esc(EMAIL)+'">'+esc(t("c_mail"))+'</a>'}
+    h+='<a class="btn" href="'+LI+'" target="_blank" rel="noopener">'+esc(t("c_open_li"))+'</a></div><div class="row" style="margin-top:.6rem">';
+    if(wa){h+='<button class="btn light" type="button" data-copy="+'+esc(wa)+'">'+esc(t("c_copy_num"))+'</button>'}
+    if(EMAIL){h+='<button class="btn light" type="button" data-copy="'+esc(EMAIL)+'">'+esc(t("c_copy_mail"))+'</button>'}
+    h+='<button class="btn light" type="button" data-copy="'+LI+'">'+esc(t("c_copy_li"))+'</button></div><p class="note" id="copied" hidden></p>';
+    return h;
+  }
+  document.addEventListener("click",function(ev){
+    if(ev.target===dlg){dlg.close();return}
+    var t0=ev.target.closest("[data-exp],[data-edu],[data-open],[data-close],[data-copy],[data-lang],[data-theme-set],[data-top]");
+    if(!t0)return;
+    if(t0.hasAttribute("data-exp")){show(expHtml(EXP[+t0.getAttribute("data-exp")]),t0)}
+    else if(t0.hasAttribute("data-edu")){show(eduHtml(EDU[+t0.getAttribute("data-edu")]),t0)}
+    else if(t0.getAttribute("data-open")==="connect"){show(connectHtml(),t0)}
+    else if(t0.hasAttribute("data-close")){dlg.close()}
+    else if(t0.hasAttribute("data-lang")){setLang(t0.getAttribute("data-lang"))}
+    else if(t0.hasAttribute("data-theme-set")){setTheme(t0.getAttribute("data-theme-set"))}
+    else if(t0.hasAttribute("data-top")){window.scrollTo(0,0)}
+    else if(t0.hasAttribute("data-copy")){
+      var msg=document.getElementById("copied"),txt=t0.getAttribute("data-copy");
+      var ok=function(){msg.hidden=false;msg.textContent=t("copied")};
+      var fail=function(){msg.hidden=false;msg.textContent=t("copy_fail")+txt};
+      try{navigator.clipboard.writeText(txt).then(ok,fail)}catch(e){fail()}
+    }
+  });
+  dlg.addEventListener("close",function(){ if(lastBtn){try{lastBtn.focus()}catch(e){}} });
+
+  /* ---------- theme ---------- */
+  var root=document.documentElement;
+  function effTheme(){
+    var a=root.getAttribute("data-theme");if(a==="dark"||a==="light")return a;
+    try{return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){return"light"}
+  }
+  function paintThemeBtns(){
+    var cur=effTheme();
+    [].forEach.call(document.querySelectorAll("[data-theme-set]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-theme-set")===cur?"true":"false")});
+  }
+  function setTheme(x){root.setAttribute("data-theme",x);lsSet("rd-theme",x);paintThemeBtns()}
+  var savedTheme=lsGet("rd-theme");
+  if(savedTheme==="light"||savedTheme==="dark"){root.setAttribute("data-theme",savedTheme)}
+  try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paintThemeBtns)}catch(e){}
+
+  /* ---------- game: Lead Catcher ---------- */
+  var KEY="rd-lead-catcher-v1", NAMEKEY="rd-lead-catcher-name";
+  var gGrid=document.getElementById("g-grid"),gTime=document.getElementById("g-time"),gScore=document.getElementById("g-score"),gMiss=document.getElementById("g-miss"),
+      gName=document.getElementById("g-name"),gStart=document.getElementById("g-start"),gSave=document.getElementById("g-save"),gMsg=document.getElementById("g-msg"),
+      gBoard=document.getElementById("g-board"),gClear=document.getElementById("g-clear");
+  var G={run:false,score:0,miss:0,end:0,cell:-1,timer:0,hop:0,startedAt:0,pending:null,saved:false,played:false,msgKey:"m_idle",msgP:null,armed:false};
+  var cells=[];
+  for(var i=0;i<9;i++){(function(i){
+    var b=document.createElement("button");b.type="button";b.className="cell";b.disabled=true;b.setAttribute("aria-label",String(i+1));
+    b.addEventListener("click",function(){
+      if(!G.run)return;
+      if(i===G.cell){G.score++;spawn()}else{G.miss++}
+      paint();
+    });
+    gGrid.appendChild(b);cells.push(b);
+  })(i)}
+  function setMsg(k,p){G.msgKey=k;G.msgP=p||null;gMsg.textContent=t(k,p)}
+  function load(){try{var a=JSON.parse(lsGet(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+  function fmt(ts){try{return new Date(ts).toLocaleString(lang==="hi"?"hi-IN":undefined,{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
+  function renderBoard(){
+    var a=load().sort(function(x,y){return y.s-x.s||x.t-y.t}).slice(0,10);
+    gBoard.innerHTML="";
+    if(!a.length){var li=document.createElement("li");li.className="empty";li.style.display="block";li.textContent=t("g_empty");gBoard.appendChild(li);return}
+    a.forEach(function(r,i){
+      var li=document.createElement("li");
+      var rk=document.createElement("span");rk.className="r";rk.textContent=String(i+1);
+      var nm=document.createElement("span");nm.className="n";nm.textContent=r.n;
+      var sm=document.createElement("small");sm.textContent=t("g_played")+" "+fmt(r.t)+" · "+r.m+" "+t("g_misses");nm.appendChild(sm);
+      var sc=document.createElement("span");sc.className="s";sc.textContent=r.s+" "+t("g_pts");
+      li.appendChild(rk);li.appendChild(nm);li.appendChild(sc);gBoard.appendChild(li);
+    });
+  }
+  function paint(){
+    gScore.textContent=G.score;gMiss.textContent=G.miss;
+    var left=G.run?Math.max(0,G.end-Date.now()):(G.pending?0:15000);
+    gTime.textContent=(left/1000).toFixed(1);
+    cells.forEach(function(c,i){c.classList.toggle("on",G.run&&i===G.cell)});
+  }
+  function spawn(){
+    var n;do{n=Math.floor(Math.random()*9)}while(n===G.cell);
+    G.cell=n;clearTimeout(G.hop);
+    G.hop=setTimeout(function(){if(G.run){G.miss++;spawn();paint()}},Math.max(450,1000-G.score*15));
+    paint();
+  }
+  function tick(){if(G.end-Date.now()<=0){finish()}else{paint()}}
+  function startGame(){
+    G.run=true;G.score=0;G.miss=0;G.cell=-1;G.pending=null;G.saved=false;G.startedAt=Date.now();G.end=G.startedAt+15000;
+    cells.forEach(function(c){c.disabled=false});
+    gSave.hidden=true;gStart.disabled=true;gName.disabled=true;setMsg("m_go");
+    spawn();clearInterval(G.timer);G.timer=setInterval(tick,100);
+  }
+  function stopGame(){
+    if(!G.run)return;
+    G.run=false;clearInterval(G.timer);clearTimeout(G.hop);
+    cells.forEach(function(c){c.disabled=true});
+    gStart.disabled=false;gName.disabled=false;G.pending=null;setMsg("m_stop");paint();
+  }
+  function record(name){
+    var a=load();a.push({n:name,s:G.pending.s,m:G.pending.m,t:G.pending.t});
+    a.sort(function(x,y){return y.s-x.s||x.t-y.t});
+    lsSet(KEY,JSON.stringify(a.slice(0,50)));lsSet(NAMEKEY,name);
+    G.saved=true;gSave.hidden=true;renderBoard();
+  }
+  function finish(){
+    G.run=false;clearInterval(G.timer);clearTimeout(G.hop);
+    cells.forEach(function(c){c.disabled=true});
+    G.pending={s:G.score,m:G.miss,t:G.startedAt};G.played=true;
+    gStart.disabled=false;gName.disabled=false;gStart.textContent=t("g_again");paint();
+    var name=gName.value.trim();
+    if(name){record(name);setMsg("m_done_saved",{n:name,s:G.score})}
+    else{gSave.hidden=false;setMsg("m_done_name",{s:G.score})}
+  }
+  gStart.addEventListener("click",startGame);
+  gSave.addEventListener("click",function(){
+    var name=gName.value.trim();
+    if(!name){setMsg("m_need");gName.focus();return}
+    if(G.pending&&!G.saved){record(name);setMsg("m_saved",{n:name,s:G.pending.s})}
+  });
+  gClear.addEventListener("click",function(){
+    if(!G.armed){G.armed=true;gClear.textContent=t("g_clear2");setTimeout(function(){G.armed=false;gClear.textContent=t("g_clear")},4000);return}
+    G.armed=false;lsSet(KEY,"[]");renderBoard();gClear.textContent=t("g_clear");
+  });
+  var savedName=lsGet(NAMEKEY);if(savedName)gName.value=savedName;
+
+  /* ---------- language ---------- */
+  function applyLang(){
+    root.lang=lang;
+    [].forEach.call(document.querySelectorAll("[data-i18n]"),function(el){el.textContent=t(el.getAttribute("data-i18n"))});
+    [].forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph")))});
+    [].forEach.call(document.querySelectorAll("[data-lang]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false")});
+    gStart.textContent=G.played?t("g_again"):t("g_start");
+    gClear.textContent=G.armed?t("g_clear2"):t("g_clear");
+    gMsg.textContent=t(G.msgKey,G.msgP);
+    renderLists();renderBoard();paintThemeBtns();
+  }
+  function setLang(x){if(x!=="en"&&x!=="hi")return;lang=x;lsSet("rd-lang",x);if(dlg.open)dlg.close();applyLang()}
+
+  /* ---------- routing ---------- */
+  var secs=[].slice.call(document.querySelectorAll("section[data-page]"));
+  var links=[].slice.call(document.querySelectorAll("#nav a"));
+  function go(){
+    var h=(location.hash||"").replace("#","");if(PAGES.indexOf(h)<0)h="home";
+    secs.forEach(function(s){s.hidden=s.getAttribute("data-page")!==h});
+    links.forEach(function(a){if(a.getAttribute("href")==="#"+h){a.setAttribute("aria-current","page")}else{a.removeAttribute("aria-current")}});
+    if(dlg.open)dlg.close();
+    if(h!=="play")stopGame();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",go);
+  applyLang();paint();go();
+})();
+</script>
